@@ -121,11 +121,27 @@ TABELLER = {
             "socialt_indeks",                                # (19) hele landet = 100
         ],
     },
+    "tabel33": {
+        "titel": "Tabel 3.3. Data vedr. aldersbestemte udgiftsbehov 2027",
+        # Samme rækkefølge som enhedsbeløbene i tabel 1.2, pkt. 06-21.
+        "kolonner": [
+            "alder_00_05", "alder_06_16", "alder_17_19", "alder_20_24",   # (1)-(4)
+            "alder_25_29", "alder_30_34", "alder_35_39", "alder_40_44",   # (5)-(8)
+            "alder_45_49", "alder_50_54", "alder_55_59", "alder_60_64",   # (9)-(12)
+            "alder_65_74", "alder_75_84", "alder_85_",                    # (13)-(15)
+            "nedgang_befolkning",                            # (16) 3-års gennemsnit
+            "udgiftsbehov_alder_t33_1000kr",                 # (17) kontrol mod tabel 3.1
+        ],
+    },
 }
 
 # Vægtene i tabel 1.3 (pkt. 02-19) hører til kolonnerne i tabel 3.2 i samme rækkefølge.
 VAEGT_TITEL = "Tabel 1.3. Grundparametre 2027"
 VAEGT_RAEKKE = re.compile(r"^(\d\d)\. Vægt: (.+?) (\d+,\d+)$")
+
+# Aldersvægte og enhedsbeløb i tabel 1.2 (pkt. 06-21) hører til kolonnerne i tabel 3.3.
+BELOEB_TITEL = "Tabel 1.2. Grundparametre 2027"
+BELOEB_RAEKKE = re.compile(r"^(\d\d)\. Vægt / Enhedsbeløb: (.+?) (\d+,\d+) ([\d.]+,\d+)$")
 
 # Kolonner, der er gennemsnit eller satser, og derfor ikke kan summeres.
 IKKE_SUMMERBARE = {
@@ -228,6 +244,28 @@ def laes_vaegte(pdf) -> list[dict]:
     return vaegte
 
 
+def laes_beloeb(pdf) -> list[dict]:
+    """De 16 aldersvægte og enhedsbeløb fra tabel 1.2, koblet til kolonnerne i tabel 3.3."""
+    beloeb = []
+    for side in pdf.pages:
+        tekst = side.extract_text() or ""
+        if BELOEB_TITEL not in tekst:
+            continue
+        for linje in tekst.splitlines():
+            if m := BELOEB_RAEKKE.match(linje.strip()):
+                beloeb.append({"punkt": m.group(1), "tekst": m.group(2),
+                               "aldersvaegt": tal(m.group(3)), "enhedsbeloeb_kr": tal(m.group(4))})
+        break
+    kol = TABELLER["tabel33"]["kolonner"][:16]
+    if len(beloeb) != len(kol):
+        raise KontrolFejl(f"Tabel 1.2: fandt {len(beloeb)} enhedsbeløb, ventede {len(kol)}")
+    if abs(sum(b["aldersvaegt"] for b in beloeb) - 1) > 1e-3:
+        raise KontrolFejl("Tabel 1.2: aldersvægtene summer ikke til 1")
+    for b, k in zip(beloeb, kol):
+        b["kolonne"] = k
+    return beloeb
+
+
 def kontroller(tabeller: dict) -> None:
     """Alle kontroller. Kaster KontrolFejl ved første afvigelse."""
     koder = None
@@ -281,6 +319,7 @@ def main(pdf_sti: Path = STANDARD_PDF, csv_sti: Path = STANDARD_CSV) -> list[dic
         }
         regioner = find_regioner(pdf, TABELLER["samletabel1"]["titel"])
         vaegte = laes_vaegte(pdf)
+        beloeb = laes_beloeb(pdf)
 
     kontroller(tabeller)
 
@@ -293,6 +332,8 @@ def main(pdf_sti: Path = STANDARD_PDF, csv_sti: Path = STANDARD_CSV) -> list[dic
             data.pop("navn")
             raekke.update(data)
         raekke.pop("indbyggere_tabel2")  # kontrolleret ens med tabel 3.1
+        if abs(raekke.pop("udgiftsbehov_alder_t33_1000kr") - raekke["udgiftsbehov_alder_1000kr"]) > 1:
+            raise KontrolFejl(f"{kode}: aldersbestemt udgiftsbehov afviger mellem tabel 3.1 og 3.3")
         # Afledt tal: samlet udligning pr. indbygger i hele kroner.
         raekke["samlet_udligning_pr_indbygger_kr"] = round(
             raekke["samlet_udligning_1000kr"] * 1000 / raekke["indbyggere"]
@@ -309,6 +350,10 @@ def main(pdf_sti: Path = STANDARD_PDF, csv_sti: Path = STANDARD_CSV) -> list[dic
         skriver = csv.DictWriter(f, fieldnames=["kolonne", "punkt", "tekst", "vaegt_pct"])
         skriver.writeheader()
         skriver.writerows(vaegte)
+    with open(csv_sti.with_name("alders-beloeb-2027.csv"), "w", newline="", encoding="utf-8") as f:
+        skriver = csv.DictWriter(f, fieldnames=["kolonne", "punkt", "tekst", "aldersvaegt", "enhedsbeloeb_kr"])
+        skriver.writeheader()
+        skriver.writerows(beloeb)
 
     # Kildeoplysninger ved siden af datafilen (bruges på siden om metode og kilder).
     sha = hashlib.sha256(Path(pdf_sti).read_bytes()).hexdigest()

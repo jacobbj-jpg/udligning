@@ -58,6 +58,15 @@ class TestDatafil(unittest.TestCase):
             with self.subTest(kommune=r["kommune"]):
                 self.assertLessEqual(abs(pulje * andel - int(r["udgiftsbehov_socialt_1000kr"])), 1)
 
+    def test_aldersbeloeb_genskaber_ministeriets_udgiftsbehov(self):
+        """Aldersbestemt udgiftsbehov = sum(antal i aldersgruppen x enhedsbeløb), tabel 1.2 og 3.3."""
+        beloeb = laes(ROD / "data" / "alders-beloeb-2027.csv")
+        self.assertEqual(len(beloeb), 16)
+        for r in self.raekker:
+            behov = sum(float(r[b["kolonne"]]) * float(b["enhedsbeloeb_kr"]) for b in beloeb) / 1000
+            with self.subTest(kommune=r["kommune"]):
+                self.assertLessEqual(abs(behov - int(r["udgiftsbehov_alder_1000kr"])), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
