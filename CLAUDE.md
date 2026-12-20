@@ -2,22 +2,24 @@
 
 Jacobs private projekt. Jacob er ikke udvikler: forklar kort og på dansk, og vis en plan, før noget ændres i drift. Jacob har stort fagligt kendskab til kommunale budgetter, men er ikke ekspert i selve udligningsmodellen endnu.
 
-**Formål:** Nysgerrige borgere forstår, hvorfor pengene flytter sig mellem kommunerne i den kommunale udligning, og får en idé om niveauet. Siden forklarer modellen og udfordrer dens antagelser, visuelt enkelt og med en grundlæggende humoristisk tone.
+**Formål:** Det sted, journalister og politikere går til, når de skal forstå, citere og afprøve den kommunale udligning: viden, historik og test af scenarier. Siden viser, hvor mange mio. kr. små forudsætninger i loven flytter for den enkelte kommune, og forklarer det så enkelt, at en almindelig borger også forstår det. Neutral og med kilde ved hvert tal. Humor er sat på pause i version 1 (Jacob, 20/12 2026).
 **Succesmål:** Siden er citeret eller linket af mindst ét medie, én politiker eller én organisation inden 1. juli 2027.
-**Målgruppe:** Nysgerrige borgere uden fagviden. Læser typisk på mobilen via et delt link, når udligning er i nyhederne. Sekundært journalister og lokalpolitikere, der skal kunne citere trygt.
+**Målgruppe:** Journalister og politikere (lokalt og på Christiansborg), der skal kunne finde tal, citere trygt og teste scenarier for deres kommune. Sproget skal dog være så enkelt, at nysgerrige borgere uden fagviden også kan følge med. Læses ofte på mobilen via et delt link.
 **Afsender:** Jacob med navn, når siden er god nok til, at han står på mål for den. Kolofon med afsender, kilder og metode.
 
 ## Version 1 kan
-- **Fortællingen om én krone:** en kort, visuel rejse gennem landsudligningen (beskatningsgrundlag, udgiftsbehov, udligningsniveauerne på 93-95 %), med enkle figurer frem for tabeller.
-- **Find din kommune:** et delbart kort pr. kommune med samlet udligning 2027 i alt og pr. indbygger, og hvor meget der kommer fra beskatningsgrundlag og fra udgiftsbehov.
-- **Skru på modellen og antagelserne:** 2-3 håndtag på en tydeligt mærket *forenklet* model (fx udligningsniveauet eller vægten mellem alder og socioøkonomi), og 3-5 kort med antagelser, vi stiller spørgsmål ved (fx at én times arbejde om ugen fjerner en borger fra kriteriet "uden beskæftigelse").
-- Altid med: en side om metode og kilder.
+Tre ben: **viden, historik og scenarier.**
+- **De tre store håndtag** står allerførst: skatten udjævnes 75 %, regningen udjævnes 93 %, og regningen måles 67 % på alder og 33 % på sociale forhold. Hvert håndtag har sin egen underside med figur, de små håndtag (16 aldersbeløb, 18 sociale vægte), begrundelser fra kilderne og kilder.
+- **Din kommune:** vælg kommune, og se samlet udligning 2027, tre eksempler i mio. kr. og hvilke forudsætninger der betyder mest. Kommunen står i linket, så siden kan deles.
+- **Scenarier:** skru på håndtagene i en tydeligt mærket *forenklet* model, der rammer ministeriets tal. Officielle alternativer (fx regeringens udspil 2020) som knapper. Politiske forslag kun, når der er forslag fra flere sider.
+- **Historik:** udligningen pr. kommune over årene og en tidslinje over reformerne, med kilder.
+- **Til journalister:** faste tal med kilde og dato, metode og kildeliste, så man kan citere trygt.
 
 ## Ikke med i version 1
 - Andre ordninger end landsudligningen (særtilskud, hovedstadsordninger, selskabsskat, dækningsafgift m.m.). De kommer med inden den offentlige lancering.
 - Politiske anbefalinger og en "den rigtige model"-side. Siden stiller spørgsmål og viser dilemmaer, men tager ikke parti.
 - Humor rettet mod kommuner, partier, politikere eller borgere. Humoren rammer kun modellen og dens kompleksitet.
-- En fuld genberegning af ministeriets model. Ministeriet har selv regneskemaer til kommunerne.
+- Ministeriets egne regneskemaer for andre ordninger end landsudligningen. Landsudligningen genberegnes i en forenklet model, som testes mod ministeriets tal.
 - Login, kommentarer, nyhedsbrev, database.
 
 ## Data og kilder
