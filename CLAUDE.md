@@ -23,8 +23,8 @@ Jacobs private projekt. Jacob er ikke udvikler: forklar kort og på dansk, og vi
 ## Data og kilder
 Fakta kun fra navngivne kilder, med kilde ved hvert tal. AI må hjælpe med at formulere tekst og satire, men aldrig opfinde tal eller kilder. Alle tal på siden kommer fra datafilen.
 - **Fakta og satire adskilles skarpt:** mærket *Fakta* (med kilde) og mærket *Med et glimt i øjet*. Jacob godkender al satire før udgivelse.
-- **Hovedkilde:** Økonomi- og Indenrigsministeriet, "Tabeller vedr. kommunal udligning og generelle tilskud 2027" (Samletabel 1: 98 kommuner, 11 kolonner i 1.000 kr.; tabel 2 beskatningsgrundlag; tabel 3 udgiftsbehov). Findes kun som PDF: https://oem.dk/media/3eznj3cf/3-tabeller-vedr-kommunal-udligning-og-generelle-tilskud-2027.pdf
-- **Metode:** "Kommunal udligning og generelle tilskud 2027": https://oem.dk/media/bhpfawlm/2-kommunal-udligning-og-generelle-tilskud-2027.pdf
+- **Hovedkilde:** Økonomi- og Indenrigsministeriet, "Tabeller vedr. kommunal udligning og generelle tilskud 2027" (Samletabel 1: 98 kommuner, 11 kolonner i 1.000 kr.; tabel 2 beskatningsgrundlag; tabel 3 udgiftsbehov). Findes kun som PDF: https://www.oim.dk/Media/639245825202058054/3-tabeller-vedr-kommunal-udligning-og-generelle-tilskud-2027.pdf (kopi i `kilder/`; oversigtsside: https://www.oim.dk/publikationer/oekonomiske-publikationer/2026/jul/tilskud-og-udligning-for-kommuner-i-2027)
+- **Metode:** "Kommunal udligning og generelle tilskud 2027": https://www.oim.dk/Media/639245825190481492/2-kommunal-udligning-og-generelle-tilskud-2027.pdf
 - **Kontrol og tidsserier:** Danmarks Statistik, Statistikbanken (udligning og tilskud pr. indbygger, regnskabstal).
 - **Læs mere:** lex.dk "Kommunal udligning" (link, ingen kopi af tekst).
 - **Datafil:** `data/udligning-2027.csv`, lavet af scriptet `scripts/udtraek.py` fra ministeriets PDF. Scriptet tjekker, at summen af samlet udligning for alle kommuner passer med ministeriets total (udligningen summer til ca. 0), og stopper ved afvigelse. Facitliste: 5 kommuner (København, Gentofte, Randers, Lolland, Ishøj) tjekkes mod PDF'en i en test.
