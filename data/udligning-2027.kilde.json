@@ -1,0 +1,16 @@
+{
+  "kilde": "Økonomi- og Indenrigsministeriet: Tabeller vedr. kommunal udligning og generelle tilskud 2027 (juli 2026)",
+  "url": "https://www.oim.dk/Media/639245825202058054/3-tabeller-vedr-kommunal-udligning-og-generelle-tilskud-2027.pdf",
+  "side": "https://www.oim.dk/publikationer/oekonomiske-publikationer/2026/jul/tilskud-og-udligning-for-kommuner-i-2027",
+  "tabeller": [
+    "Samletabel 1",
+    "Tabel 2",
+    "Tabel 3.1"
+  ],
+  "pdf_sha256": "94ec3309ad921afd830be873db56194a5166730cc454bb15bcce5e00f4416839",
+  "antal_kommuner": 98,
+  "afledte_kolonner": {
+    "region": "Fra REGION-rækkerne i samletabel 1",
+    "samlet_udligning_pr_indbygger_kr": "samlet_udligning_1000kr * 1000 / indbyggere, afrundet til hele kroner"
+  }
+}
