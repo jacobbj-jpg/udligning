@@ -7,6 +7,8 @@ Scriptet læser tre tabeller for alle 98 kommuner:
   - Samletabel 1: Det generelle kommunale udligningssystem (11 kolonner, 1.000 kr.)
   - Tabel 2: Data til opgørelse af beskatningsgrundlag (10 kolonner)
   - Tabel 3.1: Data vedr. udgiftsbehov (5 kolonner)
+  - Tabel 3.2: Data vedr. socioøkonomiske udgiftsbehov (18 kriterier + indeks)
+  - Tabel 1.3: Vægtene for de 18 kriterier (til data/sociale-vaegte-2027.csv)
 
 og skriver dem til data/udligning-2027.csv (én række pr. kommune).
 
@@ -94,16 +96,47 @@ TABELLER = {
             "udgiftsbehov_pr_indbygger_kr",                  # (5)
         ],
     },
+    "tabel32": {
+        "titel": "Tabel 3.2. Data vedr. socioøkonomiske udgiftsbehov 2027",
+        # Samme rækkefølge som vægtene i tabel 1.3, pkt. 02-19.
+        "kolonner": [
+            "krit_uden_beskaeftigelse",                      # (1)
+            "krit_uden_erhvervsuddannelse",                  # (2)
+            "krit_billige_boliger",                          # (3)
+            "krit_psykiatriske_patienter",                   # (4)
+            "krit_almene_familieboliger",                    # (5)
+            "krit_boern_kort_uddannelse",                    # (6)
+            "krit_enlige_over_65",                           # (7)
+            "krit_lav_indkomst",                             # (8)
+            "krit_handicappede",                             # (9)
+            "krit_indvandrere",                              # (10)
+            "krit_grundniveau",                              # (11)
+            "krit_boern_enlige_forsoergere",                 # (12)
+            "krit_boern_flyttet_tre_gange",                  # (13)
+            "krit_afstand_arbejdspladser",                   # (14)
+            "krit_regional_ledighed",                        # (15)
+            "krit_begraenset_erhvervserfaring",              # (16)
+            "krit_befolkningstaethed",                       # (17)
+            "krit_lav_middellevetid",                        # (18)
+            "socialt_indeks",                                # (19) hele landet = 100
+        ],
+    },
 }
+
+# Vægtene i tabel 1.3 (pkt. 02-19) hører til kolonnerne i tabel 3.2 i samme rækkefølge.
+VAEGT_TITEL = "Tabel 1.3. Grundparametre 2027"
+VAEGT_RAEKKE = re.compile(r"^(\d\d)\. Vægt: (.+?) (\d+,\d+)$")
 
 # Kolonner, der er gennemsnit eller satser, og derfor ikke kan summeres.
 IKKE_SUMMERBARE = {
     "udskrivningsprocent",
     "beskatningsgrundlag_pr_indbygger_1000kr",
     "udgiftsbehov_pr_indbygger_kr",
+    "socialt_indeks",
 }
 
 KOMMUNE_RAEKKE = re.compile(r"^(\d{3}) (\S+(?: \S+)*?) ((?:-?[\d.]+(?:,\d+)? ?)+)$")
+DELT_NAVN = re.compile(r"^\d{3} [^\d\s][^\d]*$")
 LANDS_RAEKKE = re.compile(r"^HELE LANDET ((?:-?[\d.]+(?:,\d+)? ?)+)$")
 
 
@@ -127,8 +160,15 @@ def laes_tabel(pdf, titel: str, kolonner: list[str]) -> tuple[dict, dict]:
         if not tekst.startswith(titel):
             continue
         sider += 1
-        for linje in tekst.splitlines():
-            linje = linje.strip()
+        linjer = [l.strip() for l in tekst.splitlines()]
+        # Lange kommunenavne kan være brudt over to linjer, fx "400 Bornholms" / "kommune 2.550 ...".
+        samlet = []
+        for linje in linjer:
+            if samlet and DELT_NAVN.match(samlet[-1]):
+                samlet[-1] = samlet[-1] + " " + linje
+            else:
+                samlet.append(linje)
+        for linje in samlet:
             if m := KOMMUNE_RAEKKE.match(linje):
                 kode, navn, talstreng = m.groups()
                 vaerdier = [tal(t) for t in talstreng.split()]
@@ -165,6 +205,27 @@ def find_regioner(pdf, titel: str) -> dict[str, str]:
             elif m := KOMMUNE_RAEKKE.match(linje.strip()):
                 regioner[m.group(1)] = region
     return regioner
+
+
+def laes_vaegte(pdf) -> list[dict]:
+    """De 18 sociale vægte fra tabel 1.3, koblet til kolonnerne i tabel 3.2."""
+    vaegte = []
+    for side in pdf.pages:
+        tekst = side.extract_text() or ""
+        if VAEGT_TITEL not in tekst:
+            continue
+        for linje in tekst.splitlines():
+            if (m := VAEGT_RAEKKE.match(linje.strip())) and "i alt" not in m.group(2):
+                vaegte.append({"punkt": m.group(1), "tekst": m.group(2), "vaegt_pct": tal(m.group(3))})
+        break
+    kol = TABELLER["tabel32"]["kolonner"][:18]
+    if len(vaegte) != len(kol):
+        raise KontrolFejl(f"Tabel 1.3: fandt {len(vaegte)} vægte, ventede {len(kol)}")
+    if abs(sum(v["vaegt_pct"] for v in vaegte) - 100) > 1e-9:
+        raise KontrolFejl("Tabel 1.3: vægtene summer ikke til 100")
+    for v, k in zip(vaegte, kol):
+        v["kolonne"] = k
+    return vaegte
 
 
 def kontroller(tabeller: dict) -> None:
@@ -219,6 +280,7 @@ def main(pdf_sti: Path = STANDARD_PDF, csv_sti: Path = STANDARD_CSV) -> list[dic
             navn: laes_tabel(pdf, t["titel"], t["kolonner"]) for navn, t in TABELLER.items()
         }
         regioner = find_regioner(pdf, TABELLER["samletabel1"]["titel"])
+        vaegte = laes_vaegte(pdf)
 
     kontroller(tabeller)
 
@@ -243,6 +305,11 @@ def main(pdf_sti: Path = STANDARD_PDF, csv_sti: Path = STANDARD_CSV) -> list[dic
         skriver.writeheader()
         skriver.writerows(raekker)
 
+    with open(csv_sti.with_name("sociale-vaegte-2027.csv"), "w", newline="", encoding="utf-8") as f:
+        skriver = csv.DictWriter(f, fieldnames=["kolonne", "punkt", "tekst", "vaegt_pct"])
+        skriver.writeheader()
+        skriver.writerows(vaegte)
+
     # Kildeoplysninger ved siden af datafilen (bruges på siden om metode og kilder).
     sha = hashlib.sha256(Path(pdf_sti).read_bytes()).hexdigest()
     kilde = {
@@ -250,7 +317,7 @@ def main(pdf_sti: Path = STANDARD_PDF, csv_sti: Path = STANDARD_CSV) -> list[dic
                  "og generelle tilskud 2027 (juli 2026)",
         "url": KILDE_URL,
         "side": KILDE_SIDE,
-        "tabeller": ["Samletabel 1", "Tabel 2", "Tabel 3.1"],
+        "tabeller": ["Samletabel 1", "Tabel 2", "Tabel 3.1", "Tabel 3.2", "Tabel 1.3 (vægte)"],
         "pdf_sha256": sha,
         "antal_kommuner": len(raekker),
         "afledte_kolonner": {

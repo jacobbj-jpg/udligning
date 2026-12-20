@@ -44,6 +44,20 @@ class TestDatafil(unittest.TestCase):
                 with self.subTest(kommune=facit["kommune"], kolonne=kol):
                     self.assertEqual(int(raekke[kol]), int(vaerdi))
 
+    def test_sociale_vaegte_genskaber_ministeriets_udgiftsbehov(self):
+        """Socialt udgiftsbehov = puljen (tabel 1.2 pkt. 02) x sum(vægt x kommunens andel af kriteriet).
+        Tjekker, at vores forståelse af motoren og aflæsningen af tabel 3.2 passer."""
+        vaegte = laes(ROD / "data" / "sociale-vaegte-2027.csv")
+        self.assertEqual(len(vaegte), 18)
+        self.assertAlmostEqual(sum(float(v["vaegt_pct"]) for v in vaegte), 100)
+        pulje = 157_176_525
+        total = {v["kolonne"]: sum(float(r[v["kolonne"]]) for r in self.raekker) for v in vaegte}
+        for r in self.raekker:
+            andel = sum(float(v["vaegt_pct"]) / 100 * float(r[v["kolonne"]]) / total[v["kolonne"]]
+                        for v in vaegte)
+            with self.subTest(kommune=r["kommune"]):
+                self.assertLessEqual(abs(pulje * andel - int(r["udgiftsbehov_socialt_1000kr"])), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
