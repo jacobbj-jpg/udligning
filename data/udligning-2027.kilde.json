@@ -5,7 +5,9 @@
   "tabeller": [
     "Samletabel 1",
     "Tabel 2",
-    "Tabel 3.1"
+    "Tabel 3.1",
+    "Tabel 3.2",
+    "Tabel 1.3 (vægte)"
   ],
   "pdf_sha256": "94ec3309ad921afd830be873db56194a5166730cc454bb15bcce5e00f4416839",
   "antal_kommuner": 98,
