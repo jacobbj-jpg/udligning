@@ -31,3 +31,23 @@ samlet udligning summer til 0; kolonne 11 = kolonne 1-10; udgiftsbehov i alt = s
 samme indbyggertal i tabel 2 og 3.1. Facitliste for 5 kommuner: `tests/facitliste-2027.csv`.
 
 **Opdatering:** `pip install -r requirements.txt` og `python scripts/udtraek.py ny.pdf`.
+
+# Statistisk model (målepunkt, ikke forslag)
+
+`scripts/statistisk_model.py` beregner, hvordan udligningen af udgiftsbehov ville se ud,
+hvis vægtene blev sat ud fra kommunernes faktiske udgifter i stedet for politiske aftaler.
+Samme kriterier som loven; data afgør kun vægtene. Metoden står øverst i scriptet.
+
+| Fil | Indhold |
+|---|---|
+| `nettodrift-budget-2026.csv` | Nettodriftsudgifter pr. kommune, budget 2026, 1.000 kr. Danmarks Statistik, BUDK32, hovedkonto 0-6, dranst 1+2, art i alt (landet 469,7 mia. kr.). |
+| `statistisk-model-2027.csv` | Pr. kommune: lovens udligning af udgiftsbehov (samletabel 1 kol. 7, genberegnet) og forskellen i model A og B, med 5-95 %-spænd fra bootstrap. Plus = kommunen ville modtage mere. |
+| `statistisk-model-vaegte-2027.csv` | Model B: de 18 sociale vægte fra data mod lovens. |
+| `statistisk-model-varianter-2027.csv` | Følsomhed: begge modeller med tre forskellige måder at tage højde for kommunens rigdom. |
+| `statistisk-model-2027.noegletal.json` | Forklaringsgrad (R²), socialandel, flyttet beløb. |
+
+**Model A:** lovens aldersbeløb og sociale vægte beholdes; data afgør kun fordelingen alder/socialt.
+**Model B:** alle 18 sociale vægte afgøres af data.
+**Forbehold:** budget er plan, ikke regnskab; en høj udgift kan være kommunens eget valg;
+kommunernes udgifter er delvis betalt af den nuværende udligning; 98 kommuner er få
+observationer til 19 vægte, så model B's enkelte vægte er usikre.
