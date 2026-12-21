@@ -13,10 +13,11 @@ Tre ben: **viden, historik og scenarier.**
 - **Din kommune:** vælg kommune, og se samlet udligning 2027, tre eksempler i mio. kr. og hvilke forudsætninger der betyder mest. Kommunen står i linket, så siden kan deles.
 - **Scenarier:** skru på håndtagene i en tydeligt mærket *forenklet* model, der rammer ministeriets tal. Officielle alternativer (fx regeringens udspil 2020) som knapper. Politiske forslag kun, når der er forslag fra flere sider.
 - **Historik:** udligningen pr. kommune over årene og en tidslinje over reformerne, med kilder.
+- **Hele regnestykket (fakta, ingen håndtag):** andre udligningsordninger og tilskud pr. kommune, hvad kommunen beholder af 100 kr. ekstra skattegrundlag (egen skatteprocent mod landets), og udgifter i forhold til beregnet udgiftsbehov. Det sidste kaldes aldrig "serviceniveau".
 - **Til journalister:** faste tal med kilde og dato, metode og kildeliste, så man kan citere trygt.
 
 ## Ikke med i version 1
-- Andre ordninger end landsudligningen (særtilskud, hovedstadsordninger, selskabsskat, dækningsafgift m.m.). De kommer med inden den offentlige lancering.
+- Håndtag og scenarier for andre ordninger end landsudligningen. Selve tallene (selskabsskat, dækningsafgift, indvandrere, bloktilskud, andre tilskud; samletabel 2-4) vises som fakta uden håndtag (Jacob, 21/12 2026).
 - Politiske anbefalinger og en "den rigtige model"-side. Siden stiller spørgsmål og viser dilemmaer, men tager ikke parti.
 - Humor rettet mod kommuner, partier, politikere eller borgere. Humoren rammer kun modellen og dens kompleksitet.
 - Ministeriets egne regneskemaer for andre ordninger end landsudligningen. Landsudligningen genberegnes i en forenklet model, som testes mod ministeriets tal.

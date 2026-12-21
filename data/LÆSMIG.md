@@ -32,6 +32,20 @@ samme indbyggertal i tabel 2 og 3.1. Facitliste for 5 kommuner: `tests/facitlist
 
 **Opdatering:** `pip install -r requirements.txt` og `python scripts/udtraek.py ny.pdf`.
 
+# Andre ordninger og nøgletal (2027)
+
+`scripts/andre_ordninger.py` laver to filer fra samme PDF:
+
+- `andre-ordninger-2027.csv` (1.000 kr.): samletabel 2 (indvandrere, selskabsskat, dækningsafgift),
+  samletabel 3 (bloktilskud efter indbyggertal) og samletabel 4.1-4.3 (33 andre tilskud og reguleringer),
+  plus samlet udligning inkl. andre udligningsordninger (samletabel 1 kol. 11 + samletabel 2 kol. 5).
+- `noegletal-skat-udgift-2027.csv` (afledt, formler øverst i scriptet): hvad kommunen beholder af
+  skatten af 100 kr. ekstra skattegrundlag (forenklet, kun landsudligningen) og udgifter (DST BUDK32,
+  budget 2026) i forhold til beregnet udgiftsbehov, landet = 100. Indekset måler ikke serviceniveau.
+
+Kontroller: 98 kommuner, kolonnesummer = HELE LANDET, i alt-kolonner = deres dele, andre
+udligningsordninger summer til 0. Test: `tests/test_andre_ordninger.py`.
+
 # Statistisk model (målepunkt, ikke forslag)
 
 `scripts/statistisk_model.py` beregner, hvordan udligningen af udgiftsbehov ville se ud,
