@@ -1,0 +1,19 @@
+kolonne,tekst,lov_vaegt_pct,statistisk_vaegt_pct,spaend_lav_pct,spaend_hoej_pct
+krit_uden_beskaeftigelse,Antal 20-59 årige uden beskæftigelse,19.0,16.7,0.0,20.9
+krit_uden_erhvervsuddannelse,Antal 25-49 årige uden erhvervsuddannelse ekskl. visse indvandrere,13.0,0.0,0.0,10.0
+krit_billige_boliger,Antal billige boliger samt visse boliger i yderområder og sommerhuse,6.0,0.3,0.0,4.7
+krit_psykiatriske_patienter,Antal diagnosticerede psykiatriske patienter,2.0,0.6,0.0,3.9
+krit_almene_familieboliger,Antal almene familieboliger,12.0,10.2,5.3,14.6
+krit_boern_kort_uddannelse,"Antal børn i familier med kort uddannelse, ekskl. visse indvandrere mv.",9.0,6.9,0.0,11.7
+krit_enlige_over_65,Antal enlige over 65 år,3.0,29.4,16.0,41.3
+krit_lav_indkomst,Antal personer med lav indkomst i tre ud af fire år,5.0,0.0,0.0,2.6
+krit_handicappede,Antal handicappede,4.0,4.5,0.0,10.2
+krit_indvandrere,Antal indvandrere ekskl. opholdsgrundlag som aupair,6.0,6.5,1.4,9.8
+krit_grundniveau,Antal 20-59 årige lønmodtagere med færdigheder på grundniveau,4.0,0.0,0.0,12.1
+krit_boern_enlige_forsoergere,Antal børn af enlige forsørgere igennemsnit over 3 år,2.0,0.0,0.0,6.0
+krit_boern_flyttet_tre_gange,Antal børn som har flyttet tre gange,3.0,0.0,0.0,2.7
+krit_afstand_arbejdspladser,Afstand til nærmeste 500 arbejdspladser,2.0,0.0,0.0,2.6
+krit_regional_ledighed,Regional ledighed for forsikrede ledige,2.0,10.8,2.0,16.2
+krit_begraenset_erhvervserfaring,Antal 45-64 årige med begrænset erhvervserfaring,5.0,0.0,0.0,16.2
+krit_befolkningstaethed,Befolkningstæthed,1.0,6.9,3.0,9.4
+krit_lav_middellevetid,Lav middellevetid,2.0,7.1,0.0,12.5

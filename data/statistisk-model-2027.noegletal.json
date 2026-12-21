@@ -1,0 +1,30 @@
+{
+  "r2_lovens_udgiftsbehov": 0.782,
+  "bootstrap": 1000,
+  "modelA": {
+    "socialandel": 0.374,
+    "socialandel_spaend": [
+      0.325,
+      0.44
+    ],
+    "aldersfaktor": 0.922,
+    "kontrol_koef": 0.011,
+    "r2": 0.788,
+    "r2_udeladt_en_ad_gangen": 0.771,
+    "flyttet_mio": 1296,
+    "kommuner_sikker_retning": 0
+  },
+  "modelB": {
+    "socialandel": 0.496,
+    "socialandel_spaend": [
+      0.432,
+      0.659
+    ],
+    "aldersfaktor": 0.742,
+    "kontrol_koef": 0.0104,
+    "r2": 0.915,
+    "r2_udeladt_en_ad_gangen": 0.873,
+    "flyttet_mio": 5330,
+    "kommuner_sikker_retning": 55
+  }
+}

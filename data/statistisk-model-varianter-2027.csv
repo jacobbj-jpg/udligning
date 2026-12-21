@@ -1,0 +1,7 @@
+model,kontrol,hovedvariant,socialandel_pct,forklaringsgrad_r2,flyttet_mio,København_mio,Gentofte_mio,Randers_mio,Lolland_mio,Ishøj_mio
+A,ingen,False,35.3,0.784,672,85,-50,30,35,25
+A,beskatningsgrundlag,True,37.4,0.788,1296,165,-97,57,67,48
+A,indtaegter_inkl_udligning,False,25.0,0.837,2348,-299,176,-104,-121,-88
+B,ingen,False,50.2,0.913,5359,-1542,83,-143,312,-32
+B,beskatningsgrundlag,True,49.6,0.915,5330,-1617,-34,-92,337,-18
+B,indtaegter_inkl_udligning,False,43.0,0.922,4468,-333,379,-253,112,-112
