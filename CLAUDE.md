@@ -2,12 +2,18 @@
 
 Jacobs private projekt. Jacob er ikke udvikler: forklar kort og på dansk, og vis en plan, før noget ændres i drift. Jacob har stort fagligt kendskab til kommunale budgetter, men er ikke ekspert i selve udligningsmodellen endnu.
 
-**Formål:** Det sted, journalister og politikere går til, når de skal forstå, citere og afprøve den kommunale udligning: viden, historik og test af scenarier. Siden viser, hvor mange mio. kr. små forudsætninger i loven flytter for den enkelte kommune, og forklarer det så enkelt, at en almindelig borger også forstår det. Neutral og med kilde ved hvert tal. Humor er sat på pause i version 1 (Jacob, 20/12 2026).
-**Succesmål:** Siden er citeret eller linket af mindst ét medie, én politiker eller én organisation inden 1. juli 2027.
-**Målgruppe:** Journalister og politikere (lokalt og på Christiansborg), der skal kunne finde tal, citere trygt og teste scenarier for deres kommune. Sproget skal dog være så enkelt, at nysgerrige borgere uden fagviden også kan følge med. Læses ofte på mobilen via et delt link.
+**Formål:** Gøre kommunal økonomi let at forstå og gennemsigtig for alle.
+**Målgruppe:** Borgere, lokalpolitikere og journalister uden økonomibaggrund. En økonomichef skal stadig kunne genkende sine tal. Læses ofte på mobilen via et delt link.
+**Succesmål:** En person uden økonomibaggrund kan på to minutter finde sin kommune og forklare, hvor pengene kommer fra, og hvad de går til.
+**Tone:** Neutral og med kilde ved hvert tal. Humor er sat på pause i version 1 (Jacob, 20/12 2026).
 **Afsender:** Jacob med navn, når siden er god nok til, at han står på mål for den. Kolofon med afsender, kilder og metode.
 
-## Version 1 kan
+## Scope i to etaper (godkendt af Jacob 30/12 2026)
+- **Etape 1, udligningen:** Den nuværende side gøres færdig. Byggestop: intet nyt, før tre personer har prøvet den (fejl rettes stadig). Lanceringen 9. marts 2027 gælder kun udligningen.
+- **Etape 2, søjlerne:** "Forstå din kommunes økonomi" med enkle søjler, dyk ind i områder, skift mellem år og valg mellem absolutte og relative tal. Søjlerne bliver indgangen, og udligningen bliver én af fortællingerne. De samme ni grupper for alle 98 kommuner; det dybe lag kun for Helsingør som eksempel. Bygges først efter etape 1.
+- **Ikke med:** Investorvinklen og børsnoterede selskaber. Budget-spillet bliver i backlog.
+
+## Version 1 kan (etape 1)
 Tre ben: **viden, historik og scenarier.**
 - **De tre store håndtag** står allerførst: skatten udjævnes 75 %, regningen udjævnes 93 %, og regningen måles 67 % på alder og 33 % på sociale forhold. Hvert håndtag har sin egen underside med figur, de små håndtag (16 aldersbeløb, 18 sociale vægte), begrundelser fra kilderne og kilder.
 - **Din kommune:** vælg kommune, og se samlet udligning 2027, tre eksempler i mio. kr. og hvilke forudsætninger der betyder mest. Kommunen står i linket, så siden kan deles.
@@ -59,7 +65,7 @@ Projektet er en del af Jacobs second brain i Dropbox: `/Claude/Second brain/` (r
 - Ingen nøgler, adgangskoder eller koder i filerne. Kort og på dansk.
 
 ## Åbne spørgsmål
-- Endeligt navn og domæne. Ikke vigtigt før lancering.
+- Endeligt navn og domæne. "Udligningsmaskinen" dækker ikke det brede formål; navnet vælges, når etape 2 nærmer sig, ud fra tre forslag.
 - Udgiver ministeriet samletabellerne som Excel? Ellers udtræk fra PDF.
 - Har tabel 3 alders- og socioøkonomisk udgiftsbehov hver for sig? Det afgør, om håndtaget "vægt mellem alder og socioøkonomi" kan laves.
 - Hvem skal se siden først (journalister på Altinget/lokalmedier, KL, Balance Danmark)? Afgør, hvordan succesmålet nås.
