@@ -9,7 +9,7 @@ Jacobs private projekt. Jacob er ikke udvikler: forklar kort og på dansk, og vi
 **Afsender:** Jacob med navn, når siden er god nok til, at han står på mål for den. Kolofon med afsender, kilder og metode.
 
 ## Scope i to etaper (godkendt af Jacob 30/12 2026)
-- **Etape 1, udligningen:** Den nuværende side gøres færdig. Byggestop: intet nyt, før tre personer har prøvet den (fejl rettes stadig). Lanceringen 9. marts 2027 gælder kun udligningen.
+- **Etape 1, udligningen:** Den nuværende side gøres færdig. Byggestop: intet nyt, før tre personer har prøvet den (fejl rettes stadig). Lanceringen gælder kun udligningen. Datoen er ikke fastsat; Jacob sigter efter slutningen af januar 2027.
 - **Etape 2, søjlerne:** "Forstå din kommunes økonomi" med enkle søjler, dyk ind i områder, skift mellem år og valg mellem absolutte og relative tal. Søjlerne bliver indgangen, og udligningen bliver én af fortællingerne. De samme ni grupper for alle 98 kommuner; det dybe lag kun for Helsingør som eksempel. Bygges først efter etape 1.
 - **Ikke med:** Investorvinklen og børsnoterede selskaber. Budget-spillet bliver i backlog.
 
@@ -65,8 +65,8 @@ Projektet er en del af Jacobs second brain i Dropbox: `/Claude/Second brain/` (r
 - Ingen nøgler, adgangskoder eller koder i filerne. Kort og på dansk.
 
 ## Åbne spørgsmål
-- Endeligt navn og domæne. "Udligningsmaskinen" dækker ikke det brede formål; navnet vælges, når etape 2 nærmer sig, ud fra tre forslag.
+- Endeligt navn og domæne. "Udligningsmaskinen" dækker ikke det brede formål; etape 1 lanceres under arbejdstitlen, og det brede navn vælges, når etape 2 nærmer sig, ud fra tre forslag.
 - Udgiver ministeriet samletabellerne som Excel? Ellers udtræk fra PDF.
 - Har tabel 3 alders- og socioøkonomisk udgiftsbehov hver for sig? Det afgør, om håndtaget "vægt mellem alder og socioøkonomi" kan laves.
 - Hvem skal se siden først (journalister på Altinget/lokalmedier, KL, Balance Danmark)? Afgør, hvordan succesmålet nås.
-- Lancering sigtes mod foråret 2027, før Finansieringsudvalgets rapport.
+- Præcis dato for lanceringen i slutningen af januar 2027.
